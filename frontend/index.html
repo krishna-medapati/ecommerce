@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopKrishna</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ShopKrishna</div>
+  <div class="nav-links">
+    <button class="nav-btn" onclick="showPage('shop')" id="nav-shop">Shop</button>
+    <button class="nav-btn" onclick="showPage('orders')" id="nav-orders" style="display:none">My Orders</button>
+    <button class="nav-btn admin-btn" onclick="showPage('admin')" id="nav-admin" style="display:none">Admin</button>
+    <button class="cart-btn" onclick="showPage('cart')" id="nav-cart" style="display:none">Cart <span id="cart-count">0</span></button>
+    <button class="nav-btn" onclick="showPage('auth')" id="nav-login">Login</button>
+    <button class="nav-btn logout-btn" onclick="logout()" id="nav-logout" style="display:none">Logout</button>
+  </div>
+</nav>
+
+<!-- AUTH PAGE -->
+<div id="page-auth" class="page">
+  <div class="auth-box">
+    <h2>Welcome to ShopKrishna</h2>
+    <div class="auth-tabs">
+      <button class="tab-btn active" onclick="showTab('login')">Login</button>
+      <button class="tab-btn" onclick="showTab('register')">Register</button>
+    </div>
+    <div id="login-form">
+      <input type="email" id="login-email" placeholder="Email"/>
+      <input type="password" id="login-password" placeholder="Password"/>
+      <button class="btn-primary" onclick="login()">Login</button>
+    </div>
+    <div id="register-form" style="display:none">
+      <input type="text" id="reg-name" placeholder="Full Name"/>
+      <input type="email" id="reg-email" placeholder="Email"/>
+      <input type="password" id="reg-password" placeholder="Password"/>
+      <select id="reg-role">
+        <option value="user">Customer</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button class="btn-primary" onclick="register()">Register</button>
+    </div>
+    <p id="auth-error" class="error"></p>
+  </div>
+</div>
+
+<!-- SHOP PAGE -->
+<div id="page-shop" class="page" style="display:none">
+  <div class="shop-header">
+    <h2>Our Products</h2>
+    <div class="shop-filters">
+      <input type="text" id="search-input" placeholder="Search products..." oninput="loadProducts()"/>
+      <select id="category-filter" onchange="loadProducts()">
+        <option value="">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Books">Books</option>
+        <option value="Home">Home</option>
+        <option value="Sports">Sports</option>
+      </select>
+    </div>
+  </div>
+  <div id="products-grid" class="products-grid"></div>
+</div>
+
+<!-- CART PAGE -->
+<div id="page-cart" class="page" style="display:none">
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+  <div id="cart-summary"></div>
+</div>
+
+<!-- ORDERS PAGE -->
+<div id="page-orders" class="page" style="display:none">
+  <h2>My Orders</h2>
+  <div id="orders-list"></div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div id="page-admin" class="page" style="display:none">
+  <div class="admin-tabs">
+    <button class="tab-btn active" onclick="showAdminTab('products')">Products</button>
+    <button class="tab-btn" onclick="showAdminTab('orders')">All Orders</button>
+  </div>
+
+  <div id="admin-products">
+    <div class="add-product-form">
+      <h3>Add New Product</h3>
+      <input type="text" id="p-name" placeholder="Product Name"/>
+      <input type="text" id="p-desc" placeholder="Description"/>
+      <input type="number" id="p-price" placeholder="Price (₹)"/>
+      <input type="number" id="p-stock" placeholder="Stock"/>
+      <select id="p-cat">
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Books">Books</option>
+        <option value="Home">Home</option>
+        <option value="Sports">Sports</option>
+      </select>
+      <input type="text" id="p-img" placeholder="Image URL (optional)"/>
+      <button class="btn-primary" onclick="addProduct()">Add Product</button>
+    </div>
+    <div id="admin-products-list"></div>
+  </div>
+
+  <div id="admin-orders" style="display:none">
+    <div id="admin-orders-list"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkout-modal" class="modal" style="display:none">
+  <div class="modal-box">
+    <h3>Checkout</h3>
+    <textarea id="checkout-address" placeholder="Enter delivery address..." rows="3"></textarea>
+    <div id="checkout-total"></div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="placeOrder()">Place Order</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
